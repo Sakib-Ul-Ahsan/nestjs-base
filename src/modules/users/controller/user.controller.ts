@@ -30,7 +30,6 @@ import { PERMISSIONS } from 'src/common/constants/permission.constant';
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  // 👇 READ USERS
   @Get()
   @RequirePermissions(PERMISSIONS.USERS_READ.action)
   @ApiOperation({ summary: PERMISSIONS.USERS_READ.description })
@@ -38,7 +37,6 @@ export class UserController {
     return this.userService.findAllUsers(query, req.user, req);
   }
 
-  // 👇 CREATE USER
   @Post()
   @RequirePermissions(PERMISSIONS.USERS_CREATE.action)
   @ApiOperation({ summary: PERMISSIONS.USERS_CREATE.description })
@@ -47,7 +45,6 @@ export class UserController {
     return this.userService.createUser(dto, req.user, req);
   }
 
-  // 👇 UPDATE USER
   @Put(':id')
   @RequirePermissions(PERMISSIONS.USERS_UPDATE.action)
   @ApiOperation({ summary: PERMISSIONS.USERS_UPDATE.description })
@@ -57,7 +54,6 @@ export class UserController {
     return this.userService.updateUser(id, dto, req.user, req);
   }
 
-  // 👇 DELETE USER
   @Delete(':id')
   @RequirePermissions(PERMISSIONS.USERS_DELETE.action)
   @ApiOperation({ summary: PERMISSIONS.USERS_DELETE.description })
